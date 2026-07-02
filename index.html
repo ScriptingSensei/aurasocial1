@@ -1,0 +1,477 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:#03000a;color:#f0eaff;overflow-x:hidden;cursor:none}
+
+#c{position:fixed;inset:0;z-index:0;pointer-events:none}
+#cur{position:fixed;width:10px;height:10px;background:#e040fb;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .15s,height .15s}
+#cur2{position:fixed;width:40px;height:40px;border:1.5px solid rgba(224,64,251,0.6);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(3,0,10,0.75);backdrop-filter:blur(24px);border-bottom:1px solid rgba(224,64,251,0.1)}
+.nl{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,#e040fb,#7c4dff,#40c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+nav ul{list-style:none;display:flex;gap:2.5rem}
+nav ul a{color:rgba(240,234,255,0.45);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.04em;transition:color .2s}
+nav ul a:hover{color:#e040fb}
+.ncta{background:linear-gradient(135deg,#e040fb,#7c4dff) !important;-webkit-text-fill-color:#fff !important;padding:.5rem 1.5rem;border-radius:2rem;font-weight:600 !important}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,rgba(124,77,255,0.2) 0%,transparent 70%);top:10%;left:10%;animation:drift1 9s ease-in-out infinite}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,rgba(224,64,251,0.15) 0%,transparent 70%);bottom:15%;right:8%;animation:drift2 11s ease-in-out infinite}
+.orb3{width:300px;height:300px;background:radial-gradient(circle,rgba(64,196,255,0.12) 0%,transparent 70%);top:40%;right:20%;animation:drift3 7s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.1)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-25px,35px) scale(1.08)}}
+@keyframes drift3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-25px) scale(0.95)}}
+
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e040fb;border:1px solid rgba(224,64,251,0.3);padding:.4rem 1.2rem;border-radius:2rem;margin-bottom:2.5rem;background:rgba(224,64,251,0.06);animation:zoomIn .7s ease forwards}
+.hero-tag::before{content:'';width:6px;height:6px;background:#e040fb;border-radius:50%;animation:blink 1.5s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+h1.ht{font-family:'Syne',sans-serif;font-size:clamp(3rem,9vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.02em;margin-bottom:2rem;animation:slideUp .8s ease .1s both}
+.ht .w{display:block;overflow:hidden}
+.ht .inner{display:block;animation:wordUp .9s ease both}
+.ht .inner:nth-child(2){animation-delay:.15s}
+.ht .inner:nth-child(3){animation-delay:.25s}
+@keyframes wordUp{from{transform:translateY(110%);opacity:0}to{transform:translateY(0);opacity:1}}
+.gt{background:linear-gradient(135deg,#e040fb 0%,#7c4dff 40%,#40c4ff 70%,#e040fb 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:300%;animation:gshift 5s linear infinite}
+@keyframes gshift{0%{background-position:0%}100%{background-position:300%}}
+
+.hsub{color:rgba(240,234,255,0.5);font-size:1.05rem;max-width:500px;margin:0 auto 3rem;line-height:1.8;font-weight:300;animation:zoomIn .9s ease .4s both}
+@keyframes zoomIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.brow{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:zoomIn .9s ease .55s both}
+.bg{position:relative;display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2.2rem;border-radius:3rem;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.bg-main{background:linear-gradient(135deg,#e040fb,#7c4dff,#40c4ff);color:#fff;box-shadow:0 0 30px rgba(124,77,255,0.4)}
+.bg-main::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#40c4ff,#e040fb,#7c4dff);opacity:0;transition:opacity .4s}
+.bg-main:hover::before{opacity:1}
+.bg-main:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 50px rgba(224,64,251,0.6),0 0 80px rgba(124,77,255,0.3)}
+.bg span{position:relative;z-index:1}
+.bg-ghost{background:transparent;color:#f0eaff;border:1px solid rgba(224,64,251,0.25);transition:border-color .2s,background .2s,transform .2s,box-shadow .2s}
+.bg-ghost:hover{border-color:#e040fb;background:rgba(224,64,251,0.08);transform:translateY(-3px);box-shadow:0 0 20px rgba(224,64,251,0.2)}
+
+.scroll-dot{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.sd-text{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,234,255,0.25)}
+.sd-line{width:1.5px;height:50px;background:linear-gradient(to bottom,#e040fb,transparent);animation:lineAnim 2s ease infinite}
+@keyframes lineAnim{0%,100%{transform:scaleY(1);opacity:.7}50%{transform:scaleY(1.4);opacity:1}}
+
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(224,64,251,0.2),rgba(124,77,255,0.2),transparent);margin:0 auto;max-width:1200px}
+
+.wrap{max-width:1150px;margin:0 auto;padding:7rem 2rem;position:relative;z-index:10}
+.slbl{font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#e040fb;display:block;margin-bottom:1rem}
+.stitle{font-family:'Syne',sans-serif;font-size:clamp(2rem,4.5vw,3.3rem);font-weight:800;line-height:1.08;margin-bottom:1rem}
+.stitle .g{background:linear-gradient(135deg,#e040fb,#7c4dff,#40c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ssub{color:rgba(240,234,255,0.4);font-size:.92rem;line-height:1.75;font-weight:300;max-width:440px;margin-bottom:3.5rem}
+
+.rv{opacity:0;transform:translateY(50px);transition:opacity .8s ease,transform .8s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.rvl{opacity:0;transform:translateX(-50px);transition:opacity .8s ease,transform .8s ease}
+.rvl.on{opacity:1;transform:translateX(0)}
+.rvr{opacity:0;transform:translateX(50px);transition:opacity .8s ease,transform .8s ease}
+.rvr.on{opacity:1;transform:translateX(0)}
+
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.sc{position:relative;background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:1.75rem;padding:2rem;overflow:hidden;transition:transform .4s ease,border-color .4s,box-shadow .4s;transform-style:preserve-3d;cursor:default}
+.sc::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(224,64,251,0.05),rgba(124,77,255,0.03),rgba(64,196,255,0.04));opacity:0;transition:opacity .4s}
+.sc:hover::after{opacity:1}
+.sc::before{content:'';position:absolute;top:-1px;left:20%;right:20%;height:1px;background:linear-gradient(90deg,transparent,#e040fb,transparent);opacity:0;transition:opacity .4s}
+.sc:hover::before{opacity:1}
+.sc:hover{border-color:rgba(224,64,251,0.35);box-shadow:0 30px 70px rgba(124,77,255,0.15),0 0 0 1px rgba(224,64,251,0.12),inset 0 1px 0 rgba(255,255,255,0.05);transform:translateY(-10px)}
+.si{width:54px;height:54px;border-radius:1.1rem;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:1.4rem;position:relative}
+.si::after{content:'';position:absolute;inset:0;border-radius:1.1rem;background:linear-gradient(135deg,rgba(224,64,251,0.25),rgba(124,77,255,0.25));filter:blur(8px);z-index:-1}
+.si1{background:linear-gradient(135deg,rgba(224,64,251,0.15),rgba(124,77,255,0.15))}
+.si2{background:linear-gradient(135deg,rgba(64,196,255,0.15),rgba(124,77,255,0.15))}
+.si3{background:linear-gradient(135deg,rgba(224,64,251,0.12),rgba(64,196,255,0.15))}
+.sc h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:.6rem;color:#f0eaff}
+.sc p{font-size:.82rem;color:rgba(240,234,255,0.42);line-height:1.65}
+.sc-num{position:absolute;top:1.5rem;right:1.75rem;font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:rgba(224,64,251,0.2);letter-spacing:.1em}
+
+.stats-row{background:linear-gradient(135deg,rgba(224,64,251,0.06),rgba(124,77,255,0.04),rgba(64,196,255,0.04));border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);padding:4rem 2rem}
+.si-wrap{display:flex;justify-content:center;max-width:900px;margin:0 auto}
+.st{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,0.06);max-width:220px;position:relative}
+.st:last-child{border-right:none}
+.sn{font-family:'Syne',sans-serif;font-size:3rem;font-weight:800;background:linear-gradient(135deg,#e040fb,#7c4dff,#40c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;line-height:1}
+.sl{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,234,255,0.3);margin-top:.4rem;display:block}
+
+.process-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative}
+.process-wrap::after{content:'';position:absolute;top:38px;left:calc(12.5%);right:calc(12.5%);height:1px;background:linear-gradient(90deg,#e040fb,#7c4dff,#40c4ff,#e040fb);opacity:.3;z-index:0}
+.ps{text-align:center;position:relative;z-index:1}
+.pnum{width:76px;height:76px;border-radius:50%;border:1px solid rgba(224,64,251,0.3);background:rgba(224,64,251,0.07);display:flex;align-items:center;justify-content:center;margin:0 auto 1.4rem;font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:#e040fb;transition:transform .3s,box-shadow .3s,border-color .3s;backdrop-filter:blur(8px)}
+.pnum:hover{transform:scale(1.2) rotate(5deg);box-shadow:0 0 30px rgba(224,64,251,0.5);border-color:rgba(224,64,251,0.8)}
+.ps h4{font-family:'Syne',sans-serif;font-size:.97rem;font-weight:700;color:#f0eaff;margin-bottom:.45rem}
+.ps p{font-size:.79rem;color:rgba(240,234,255,0.38);line-height:1.6}
+
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tc{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:1.75rem;padding:1.8rem;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#e040fb,#7c4dff,transparent);opacity:0;transition:opacity .3s}
+.tc:hover::before{opacity:1}
+.tc:hover{transform:translateY(-6px);border-color:rgba(224,64,251,0.2);box-shadow:0 20px 50px rgba(124,77,255,0.12)}
+.tstars{color:#e040fb;font-size:.82rem;letter-spacing:2px;margin-bottom:1rem}
+.tq{font-size:.84rem;color:rgba(240,234,255,0.7);line-height:1.7;font-style:italic;display:block;margin-bottom:1.3rem}
+.tauth{display:flex;align-items:center;gap:.75rem;border-top:1px solid rgba(255,255,255,0.06);padding-top:1rem}
+.tav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0}
+.av1{background:linear-gradient(135deg,#e040fb,#f48fb1);color:#1a0020}
+.av2{background:linear-gradient(135deg,#7c4dff,#40c4ff);color:#000e30}
+.av3{background:linear-gradient(135deg,#40c4ff,#e040fb);color:#001a25}
+.tname{font-size:.84rem;font-weight:600;color:#f0eaff;display:block}
+.trole{font-size:.72rem;color:rgba(240,234,255,0.35)}
+
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pc{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:1.75rem;padding:2rem;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.pc.hot{background:linear-gradient(160deg,rgba(224,64,251,0.08),rgba(124,77,255,0.06));border-color:rgba(224,64,251,0.3);box-shadow:0 0 60px rgba(124,77,255,0.1),inset 0 1px 0 rgba(224,64,251,0.2)}
+.pc:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(124,77,255,0.15)}
+.hbadge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:linear-gradient(135deg,#e040fb,#7c4dff);color:#fff;padding:.32rem 1rem;border-radius:2rem;margin-bottom:1rem}
+.pln{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,234,255,0.3);display:block;margin-bottom:.4rem}
+.pval{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;color:#f0eaff;line-height:1}
+.pval sub{font-size:.82rem;color:rgba(240,234,255,0.35);font-family:'Space Grotesk',sans-serif;font-weight:300;vertical-align:baseline}
+.pper{font-size:.76rem;color:rgba(240,234,255,0.28);margin-bottom:1.75rem;display:block}
+.pfl{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:2rem}
+.pfl li{font-size:.81rem;color:rgba(240,234,255,0.48);display:flex;align-items:center;gap:.55rem}
+.pfl li::before{content:'✦';color:#e040fb;font-size:.58rem;flex-shrink:0}
+
+.cta-sec{text-align:center;padding:8rem 2rem;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;width:800px;height:400px;background:radial-gradient(ellipse,rgba(124,77,255,0.15) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-sec::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(224,64,251,0.04),transparent,rgba(64,196,255,0.04));pointer-events:none}
+.cta-sec h2{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5.5vw,4rem);font-weight:800;line-height:1.05;margin-bottom:1.2rem;position:relative;z-index:1}
+.cta-sec p{color:rgba(240,234,255,0.4);font-size:1rem;margin-bottom:3rem;font-weight:300;position:relative;z-index:1}
+
+.marquee-wrap{overflow:hidden;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);padding:1.5rem 0;background:rgba(255,255,255,0.01)}
+.marquee{display:flex;gap:3rem;white-space:nowrap;animation:marquee 20s linear infinite}
+.marquee span{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(240,234,255,0.2);display:flex;align-items:center;gap:.75rem}
+.marquee span::before{content:'✦';color:#e040fb;font-size:.6rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+footer{display:flex;align-items:center;justify-content:space-between;padding:2rem 3rem;border-top:1px solid rgba(255,255,255,0.05)}
+.fl{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#e040fb,#7c4dff,#40c4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+footer p{font-size:.73rem;color:rgba(240,234,255,0.2)}
+.flinks{display:flex;gap:1.75rem;list-style:none}
+.flinks a{font-size:.73rem;color:rgba(240,234,255,0.28);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:#e040fb}
+
+.glow-line{width:60%;height:1px;background:linear-gradient(90deg,transparent,#e040fb,#7c4dff,#40c4ff,transparent);margin:0 auto;opacity:.5}
+
+.ideas-g{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.idea{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:1.5rem;padding:1.75rem;display:flex;gap:1.2rem;transition:border-color .3s,transform .3s,box-shadow .3s}
+.idea:hover{border-color:rgba(224,64,251,0.3);transform:translateY(-5px);box-shadow:0 20px 50px rgba(124,77,255,0.1)}
+.iico{font-size:1.8rem;flex-shrink:0;width:50px;text-align:center}
+.idea h4{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:#f0eaff;margin-bottom:.4rem}
+.idea p{font-size:.8rem;color:rgba(240,234,255,0.4);line-height:1.6}
+.ibadges{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.75rem}
+.ibadge{font-size:.62rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .8rem;border-radius:2rem;border:1px solid rgba(224,64,251,0.2);color:rgba(224,64,251,0.7)}
+</style>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+<canvas id="c"></canvas>
+
+<nav>
+  <div class="nl">Aura Social</div>
+  <ul>
+    <li><a href="#sv">Services</a></li>
+    <li><a href="#proc">Process</a></li>
+    <li><a href="#ideas">Ideas</a></li>
+    <li><a href="#price">Pricing</a></li>
+    <li><a href="#cta" class="ncta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+  <div style="position:relative;z-index:10">
+    <div class="hero-tag">✦ Social Media Growth Agency</div>
+    <h1 class="ht">
+      <div class="w"><span class="inner">We Make Brands</span></div>
+      <div class="w"><span class="inner gt">Go Viral</span></div>
+      <div class="w"><span class="inner" style="color:rgba(240,234,255,0.6);font-size:0.55em;font-weight:400;letter-spacing:.02em">on Instagram & Beyond</span></div>
+    </h1>
+    <p class="hsub">Scroll-stopping content. Engaged communities. Real results. Aura Social turns your brand into the one everyone's talking about.</p>
+    <div class="brow">
+      <a href="#cta" class="bg bg-main"><span>Start Growing →</span></a>
+      <a href="#sv" class="bg bg-ghost">See Our Work</a>
+    </div>
+  </div>
+  <div class="scroll-dot">
+    <span class="sd-text">Explore</span>
+    <div class="sd-line"></div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Instagram Growth</span><span>Viral Reels</span><span>Brand Aesthetics</span><span>Paid Ads</span><span>Influencer Marketing</span><span>Content Strategy</span><span>Community Building</span><span>SEO &amp; Analytics</span><span>Instagram Growth</span><span>Viral Reels</span><span>Brand Aesthetics</span><span>Paid Ads</span><span>Influencer Marketing</span><span>Content Strategy</span><span>Community Building</span><span>SEO &amp; Analytics</span>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="si-wrap rv">
+    <div class="st"><span class="sn" data-target="120" data-suf="+">0</span><span class="sl">Brands Scaled</span></div>
+    <div class="st"><span class="sn" data-target="8" data-suf="M+">0</span><span class="sl">Reach Generated</span></div>
+    <div class="st"><span class="sn" data-target="340" data-suf="%">0</span><span class="sl">Avg Engagement Lift</span></div>
+    <div class="st"><span class="sn" data-target="98" data-suf="%">0</span><span class="sl">Client Retention</span></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<section class="wrap" id="sv">
+  <div class="rv">
+    <span class="slbl">✦ What We Do</span>
+    <h2 class="stitle">Everything your brand needs<br/>to <span class="g">absolutely dominate</span></h2>
+    <p class="ssub">Full-stack social media management — so you can focus on running your business while we grow your audience.</p>
+  </div>
+  <div class="sg rv">
+    <div class="sc"><span class="sc-num">01</span><div class="si si1">📱</div><h3>Instagram Management</h3><p>Feed curation, Reels, Stories, captions, hashtag strategy — published daily at peak times.</p></div>
+    <div class="sc"><span class="sc-num">02</span><div class="si si2">🎬</div><h3>Viral Reels & Video</h3><p>Trend-first short-form videos scripted, edited and optimised to hit the Explore page.</p></div>
+    <div class="sc"><span class="sc-num">03</span><div class="si si3">✨</div><h3>Content Creation</h3><p>Photography direction, graphic design, and visuals so good people screenshot them.</p></div>
+    <div class="sc"><span class="sc-num">04</span><div class="si si1">🎯</div><h3>Paid Ads (Meta & Google)</h3><p>ROI-first ad campaigns with creative testing, targeting, and weekly optimisation.</p></div>
+    <div class="sc"><span class="sc-num">05</span><div class="si si2">🤝</div><h3>Influencer Marketing</h3><p>Connecting you with the right nano to mega creators and managing every campaign detail.</p></div>
+    <div class="sc"><span class="sc-num">06</span><div class="si si3">📊</div><h3>Strategy & Analytics</h3><p>Monthly deep-dives, competitor tracking, and data-driven pivots to compound your growth.</p></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="wrap" id="proc">
+  <div class="rv">
+    <span class="slbl">✦ Our Process</span>
+    <h2 class="stitle">From zero to <span class="g">viral</span> in 4 steps</h2>
+    <p class="ssub">A transparent, proven process that gets measurable results within the first 30 days.</p>
+  </div>
+  <div class="process-wrap rv">
+    <div class="ps"><div class="pnum">01</div><h4>Discovery</h4><p>We learn your brand, goals, target audience and competitors inside out before touching anything.</p></div>
+    <div class="ps"><div class="pnum">02</div><h4>Strategy</h4><p>Content pillars, aesthetic guide, tone of voice, and a full 30-day content calendar — built for you.</p></div>
+    <div class="ps"><div class="pnum">03</div><h4>Create & Launch</h4><p>Our team produces everything. You approve it. We publish daily at the exact right time.</p></div>
+    <div class="ps"><div class="pnum">04</div><h4>Scale & Repeat</h4><p>Weekly check-ins, monthly reports, and constant iteration to keep your growth compounding.</p></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="wrap" id="ideas">
+  <div class="rv">
+    <span class="slbl">✦ Content Ideas We Bring</span>
+    <h2 class="stitle">Never run out of<br/><span class="g">content ideas</span> again</h2>
+    <p class="ssub">Our team constantly hunts trends so your feed is always fresh, relevant, and impossible to scroll past.</p>
+  </div>
+  <div class="ideas-g rv">
+    <div class="idea"><div class="iico">🔥</div><div><h4>Trending Reels & Audios</h4><p>We spot viral sounds before they peak and jump on them with your brand's twist for maximum organic reach.</p><div class="ibadges"><span class="ibadge">Instagram</span><span class="ibadge">TikTok</span><span class="ibadge">YouTube Shorts</span></div></div></div>
+    <div class="idea"><div class="iico">🎭</div><div><h4>Behind-the-Scenes Content</h4><p>Authentic BTS content that humanises your brand, builds trust, and makes followers feel like insiders.</p><div class="ibadges"><span class="ibadge">Stories</span><span class="ibadge">Reels</span></div></div></div>
+    <div class="idea"><div class="iico">💬</div><div><h4>UGC & Community Campaigns</h4><p>We design campaigns that make your customers post about you — turning your audience into your marketing team.</p><div class="ibadges"><span class="ibadge">Instagram</span><span class="ibadge">Facebook</span></div></div></div>
+    <div class="idea"><div class="iico">🎁</div><div><h4>Giveaways & Viral Contests</h4><p>Strategically designed giveaways that grow followers, increase saves, and build your email list at the same time.</p><div class="ibadges"><span class="ibadge">Instagram</span><span class="ibadge">Facebook</span></div></div></div>
+    <div class="idea"><div class="iico">📅</div><div><h4>Seasonal & Festival Campaigns</h4><p>From Diwali to Valentine's Day — we plan months ahead so you never miss a cultural moment.</p><div class="ibadges"><span class="ibadge">All Platforms</span></div></div></div>
+    <div class="idea"><div class="iico">🧠</div><div><h4>Educational Carousels</h4><p>High-save carousel posts that position your brand as an authority — the algorithm's favourite format right now.</p><div class="ibadges"><span class="ibadge">Instagram</span><span class="ibadge">LinkedIn</span></div></div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="wrap">
+  <div class="rv">
+    <span class="slbl">✦ Client Love</span>
+    <h2 class="stitle">Brands that trust <span class="g">Aura Social</span></h2>
+    <p class="ssub">Real results, real feedback. Hear from the brands we've helped grow.</p>
+  </div>
+  <div class="tg rv">
+    <div class="tc"><div class="tstars">★★★★★</div><q>In 90 days we went from 2K to 18K followers and our DM inquiries tripled. Aura Social completely changed the game for us.</q><div class="tauth"><div class="tav av1">PS</div><div><span class="tname">Priya Sharma</span><span class="trole">Founder, The Linen Co.</span></div></div></div>
+    <div class="tc"><div class="tstars">★★★★★</div><q>Our Reels hit 100K+ views consistently now. Our competitors genuinely can't figure out how we're growing so fast.</q><div class="tauth"><div class="tav av2">RK</div><div><span class="tname">Rohan Kapoor</span><span class="trole">CEO, FitFuel Nutrition</span></div></div></div>
+    <div class="tc"><div class="tstars">★★★★★</div><q>Strategy, content, influencer outreach — they handle everything and the results surprise me every single month.</q><div class="tauth"><div class="tav av3">AM</div><div><span class="tname">Ananya Mehta</span><span class="trole">Co-founder, Bloom Skincare</span></div></div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="wrap" id="price">
+  <div class="rv">
+    <span class="slbl">✦ Pricing</span>
+    <h2 class="stitle">Simple plans,<br/><span class="g">extraordinary results</span></h2>
+    <p class="ssub">No lock-ins, no hidden fees. Just growth. Pick what fits right now.</p>
+  </div>
+  <div class="pg rv">
+    <div class="pc"><span class="pln">Starter</span><div class="pval">₹15K<sub>/mo</sub></div><span class="pper">Perfect to get started</span><ul class="pfl"><li>12 Instagram posts/month</li><li>4 Reels per month</li><li>Captions & hashtag strategy</li><li>Monthly analytics report</li></ul><a href="#cta" class="bg bg-ghost" style="display:block;text-align:center">Get Started</a></div>
+    <div class="pc hot"><span class="hbadge">Most Popular</span><span class="pln">Growth</span><div class="pval">₹30K<sub>/mo</sub></div><span class="pper">For brands ready to scale</span><ul class="pfl"><li>20 posts + daily Stories</li><li>8 Reels + paid ads management</li><li>2 influencer collabs/month</li><li>Weekly strategy calls</li><li>2 platforms managed</li></ul><a href="#cta" class="bg bg-main" style="display:block;text-align:center"><span>Start Growing</span></a></div>
+    <div class="pc"><span class="pln">Full Brand</span><div class="pval">₹55K<sub>/mo</sub></div><span class="pper">Complete brand takeover</span><ul class="pfl"><li>Unlimited content production</li><li>Full paid ads suite</li><li>Influencer campaigns</li><li>Dedicated account manager</li><li>All platforms + 7-day support</li></ul><a href="#cta" class="bg bg-ghost" style="display:block;text-align:center">Talk to Us</a></div>
+  </div>
+</section>
+
+<section class="cta-sec" id="cta">
+  <div class="rv" style="position:relative;z-index:1">
+    <span class="slbl" style="display:block;margin-bottom:1rem">✦ Ready to Glow?</span>
+    <h2>Let's build something<br/><span class="gt">unforgettable together</span></h2>
+    <p>Book a free 30-minute strategy call. No pressure, no pitch — just real advice for your brand.</p>
+    <div class="brow">
+      <a href="mailto:hello@aurasocial.in" class="bg bg-main"><span>Book a Free Call →</span></a>
+      <a href="#sv" class="bg bg-ghost">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<footer>
+  <div class="fl">Aura Social</div>
+  <p>© 2025 Aura Social. Pune, India.</p>
+  <ul class="flinks">
+    <li><a href="#sv">Services</a></li>
+    <li><a href="#price">Pricing</a></li>
+    <li><a href="mailto:hello@aurasocial.in">hello@aurasocial.in</a></li>
+  </ul>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const cur = document.getElementById('cur'), cur2 = document.getElementById('cur2');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function lag(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cur2.style.left=rx+'px';cur2.style.top=ry+'px';requestAnimationFrame(lag)})();
+document.querySelectorAll('a,button,.sc,.tc,.pc,.idea,.pnum').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';cur2.style.width='60px';cur2.style.height='60px';cur2.style.borderColor='rgba(224,64,251,0.9)'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';cur2.style.width='40px';cur2.style.height='40px';cur2.style.borderColor='rgba(224,64,251,0.6)'});
+});
+
+const canvas=document.getElementById('c');
+const W=()=>window.innerWidth, H=()=>window.innerHeight;
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(65,W()/H(),0.1,2000);
+cam.position.z=35;
+
+function rsz(){renderer.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()}
+rsz(); window.addEventListener('resize',rsz);
+
+const N=2500;
+const pos=new Float32Array(N*3), col=new Float32Array(N*3), sz=new Float32Array(N);
+const palettes=[[0.878,0.251,0.984],[0.486,0.302,1],[0.251,0.769,1],[0.961,0.565,0.984],[1,0.42,0.7]];
+for(let i=0;i<N;i++){
+  const spread=18+Math.random()*14;
+  const th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1);
+  pos[i*3]=spread*Math.sin(ph)*Math.cos(th);
+  pos[i*3+1]=spread*Math.sin(ph)*Math.sin(th);
+  pos[i*3+2]=spread*Math.cos(ph);
+  const c=palettes[Math.floor(Math.random()*palettes.length)];
+  col[i*3]=c[0];col[i*3+1]=c[1];col[i*3+2]=c[2];
+  sz[i]=Math.random()*2+0.3;
+}
+const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+geo.setAttribute('size',new THREE.BufferAttribute(sz,1));
+const pts=new THREE.Points(geo,new THREE.PointsMaterial({size:.13,vertexColors:true,transparent:true,opacity:.7,sizeAttenuation:true}));
+scene.add(pts);
+
+function makeTorus(r,tube,col,ox,oy){
+  const m=new THREE.Mesh(new THREE.TorusGeometry(r,tube,16,120),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.12,wireframe:false}));
+  m.rotation.x=ox;m.rotation.y=oy;scene.add(m);return m;
+}
+const t1=makeTorus(9,.025,0xe040fb,Math.PI/4,0);
+const t2=makeTorus(13,.018,0x7c4dff,Math.PI/3,Math.PI/5);
+const t3=makeTorus(16,.015,0x40c4ff,Math.PI/6,Math.PI/3);
+
+function makeIco(r,col,wire,op){
+  const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r,wire?1:0),new THREE.MeshBasicMaterial({color:col,wireframe:wire,transparent:true,opacity:op}));
+  scene.add(m);return m;
+}
+const ic1=makeIco(4,0xe040fb,true,.1);
+const ic2=makeIco(6.5,0x7c4dff,true,.06);
+
+const octGeo=new THREE.OctahedronGeometry(2.5);
+const octMat=new THREE.MeshBasicMaterial({color:0x40c4ff,wireframe:true,transparent:true,opacity:.15});
+const oct=new THREE.Mesh(octGeo,octMat);
+oct.position.set(10,-4,0);
+scene.add(oct);
+
+const dodGeo=new THREE.DodecahedronGeometry(2,0);
+const dodMat=new THREE.MeshBasicMaterial({color:0xe040fb,wireframe:true,transparent:true,opacity:.1});
+const dod=new THREE.Mesh(dodGeo,dodMat);
+dod.position.set(-12,3,-5);
+scene.add(dod);
+
+const coneGeo=new THREE.ConeGeometry(1.5,4,6,1,true);
+const coneMat=new THREE.MeshBasicMaterial({color:0x7c4dff,wireframe:true,transparent:true,opacity:.13});
+const cone=new THREE.Mesh(coneGeo,coneMat);
+cone.position.set(-8,-6,2);
+scene.add(cone);
+
+const lines=[];
+for(let i=0;i<18;i++){
+  const lGeo=new THREE.BufferGeometry();
+  const pts2=[];
+  const startR=10+Math.random()*6;
+  const a=Math.random()*Math.PI*2;
+  pts2.push(new THREE.Vector3(Math.cos(a)*startR,Math.sin(a)*startR,-2));
+  pts2.push(new THREE.Vector3(0,0,0));
+  lGeo.setFromPoints(pts2);
+  const lMat=new THREE.LineBasicMaterial({color:0xe040fb,transparent:true,opacity:.04+Math.random()*.04});
+  const line=new THREE.Line(lGeo,lMat);
+  scene.add(line);
+  lines.push(line);
+}
+
+let tmx=0,tmy=0,scrollY=0;
+document.addEventListener('mousemove',e=>{tmx=(e.clientX/W()-0.5)*2;tmy=-(e.clientY/H()-0.5)*2});
+window.addEventListener('scroll',()=>{scrollY=window.scrollY});
+
+let tick=0;
+(function loop(){
+  requestAnimationFrame(loop);
+  tick+=0.007;
+  pts.rotation.y=tick*.06;
+  pts.rotation.x=tick*.025;
+  t1.rotation.z=tick*.12;
+  t2.rotation.y=tick*.08;
+  t2.rotation.z=-tick*.06;
+  t3.rotation.x=tick*.04;
+  t3.rotation.z=tick*.05;
+  ic1.rotation.y=tick*.18;
+  ic1.rotation.x=tick*.1;
+  ic2.rotation.y=-tick*.12;
+  ic2.rotation.z=tick*.08;
+  oct.rotation.y=tick*.2;
+  oct.rotation.x=tick*.12;
+  dod.rotation.y=-tick*.15;
+  dod.rotation.x=tick*.09;
+  cone.rotation.y=tick*.22;
+  cone.rotation.z=tick*.06;
+  cam.position.x+=(tmx*4-cam.position.x)*.04;
+  cam.position.y+=(tmy*3-cam.position.y)*.04;
+  cam.position.z=35+scrollY*0.01;
+  cam.lookAt(0,0,0);
+  const posArr=geo.attributes.position.array;
+  for(let i=0;i<N;i++) posArr[i*3+1]+=Math.sin(tick+i*.7)*0.003;
+  geo.attributes.position.needsUpdate=true;
+  renderer.render(scene,cam);
+})();
+
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.1});
+document.querySelectorAll('.rv,.rvl,.rvr').forEach(el=>obs.observe(el));
+
+const cobs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('[data-target]').forEach(el=>{
+        const target=parseInt(el.dataset.target);
+        const suf=el.dataset.suf||'';
+        let v=0;
+        const step=target/55;
+        const t2=setInterval(()=>{v+=step;if(v>=target){v=target;clearInterval(t2)}el.textContent=Math.round(v)+suf},22);
+      });
+      cobs.disconnect();
+    }
+  });
+},{threshold:.3});
+const si=document.querySelector('.si-wrap');
+if(si)cobs.observe(si);
+
+document.querySelectorAll('.sc').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const b=card.getBoundingClientRect();
+    const x=(e.clientX-b.left)/b.width-.5;
+    const y=(e.clientY-b.top)/b.height-.5;
+    card.style.transform=`translateY(-10px) rotateY(${x*16}deg) rotateX(${-y*16}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+</script>
